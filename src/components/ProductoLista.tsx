@@ -1,18 +1,16 @@
 import { useEffect, useState } from "react";
 import {
-  obtenerProductos,
+  escucharProductos,
   eliminarProducto,
   type Producto,
 } from "../services/productoService";
 
 interface Props {
-  recargar: number;
   onEditar: (producto: Producto) => void;
   onEliminado: (id: string) => void;
 }
 
 export default function ProductoLista({
-  recargar,
   onEditar,
   onEliminado,
 }: Props) {
@@ -20,24 +18,23 @@ export default function ProductoLista({
   const [cargando, setCargando] = useState(true);
 
   useEffect(() => {
-    const cargar = async () => {
-      setCargando(true);
-      try {
-        const datos = await obtenerProductos();
+    const desuscribir = escucharProductos(
+      (datos) => {
         setProductos(datos);
-      } catch (error) {
+        setCargando(false);
+      },
+      (error) => {
         console.error(error);
-      } finally {
         setCargando(false);
       }
-    };
-    cargar();
-  }, [recargar]);
+    );
+
+    return () => desuscribir();
+  }, []);
 
   const handleEliminar = async (id: string) => {
     try {
       await eliminarProducto(id);
-      setProductos((anteriores) => anteriores.filter((p) => p.id !== id));
       onEliminado(id);
     } catch (error) {
       console.error(error);
@@ -59,6 +56,7 @@ export default function ProductoLista({
               <th>Nombre</th>
               <th>Precio</th>
               <th>Stock</th>
+              <th>Categoria</th>
               <th></th>
             </tr>
           </thead>
@@ -68,6 +66,7 @@ export default function ProductoLista({
                 <td>{p.nombre}</td>
                 <td>{p.precio}</td>
                 <td>{p.stock}</td>
+                <td>{p.categoria}</td>
                 <td>
                   <div className="acciones">
                     <button onClick={() => onEditar(p)}>Editar</button>

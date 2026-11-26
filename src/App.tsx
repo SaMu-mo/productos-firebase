@@ -4,7 +4,6 @@ import ProductoLista from "./components/ProductoLista";
 import type { Producto } from "./services/productoService";
 
 export default function App() {
-  const [recargar, setRecargar] = useState(0);
   const [productoSeleccionado, setProductoSeleccionado] =
     useState<Producto | null>(null);
 
@@ -13,7 +12,6 @@ export default function App() {
   const handleGuardado = (mensaje: string) => {
     setAviso(mensaje);
     setProductoSeleccionado(null);
-    setRecargar((n) => n + 1);
   };
 
   const handleEditar = (producto: Producto) => {
@@ -41,7 +39,6 @@ export default function App() {
         }}
       />
       <ProductoLista
-        recargar={recargar}
         onEditar={handleEditar}
         onEliminado={handleEliminado}
       />
