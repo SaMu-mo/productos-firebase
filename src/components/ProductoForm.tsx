@@ -23,11 +23,13 @@ export default function ProductoForm({
   );
   const [mensaje, setMensaje] = useState("");
   const [guardando, setGuardando] = useState(false);
+  const [categoria, setcategoria] = useState(productoSeleccionado?.categoria ?? "");
 
   const limpiar = () => {
     setNombre("");
     setPrecio("");
     setStock("");
+    setcategoria("");
   };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -41,12 +43,13 @@ export default function ProductoForm({
           productoSeleccionado.id,
           nombre,
           Number(precio),
-          Number(stock)
+          Number(stock),
+          categoria
         );
         limpiar();
         onGuardado("Producto actualizado correctamente");
       } else {
-        await crearProducto(nombre, Number(precio), Number(stock));
+        await crearProducto(nombre, Number(precio), Number(stock),categoria);
         limpiar();
         onGuardado("Producto guardado correctamente");
       }
@@ -97,6 +100,15 @@ export default function ProductoForm({
           min="0"
           value={stock}
           onChange={(e) => setStock(e.target.value)}
+          required
+        />
+      </label>
+      <label>
+        Categoria
+        <input
+          type="text"
+          value={categoria}
+          onChange={(e) => setcategoria(e.target.value)}
           required
         />
       </label>
