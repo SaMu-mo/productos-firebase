@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "vehiculos:generar": "tsx --env-file=.env scripts/generarVehiculos.ts",
+    "vehiculos:consultar": "tsx --env-file=.env scripts/consultasVehiculos.ts"
   },
   "dependencies": {
     "firebase": "^13.3.0",
@@ -20,6 +22,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
     "oxlint": "^1.90.0",
+    "tsx": "^4.23.15",
     "typescript": "~7.0.2",
     "vite": "^8.3.6"
   }
