@@ -45,6 +45,35 @@ const consultas: { titulo: string; consulta: Query }[] = [
       orderBy("anio", "desc")
     ),
   },
+  {
+    titulo: "Consulta 5",
+    consulta: query(
+      vehiculos,
+      where("tipo", "==", "Deportivo"),
+      where("stock", ">", 0),
+      orderBy("precio", "asc")
+    ),
+  },
+  {
+    titulo: "Consulta 6",
+    consulta: query(
+      vehiculos,
+      where("tipo", "==", "Deportivo"),
+      where("precio", ">=", 25000),
+      where("precio","<=",45000),
+      orderBy("precio", "asc")
+    ),
+  },
+  {
+    titulo: "Consulta 7",
+    consulta: query(
+      vehiculos,
+      where("tipo", "==", "Pickup"),
+      where("anio", ">=", 2024),
+      where("stock",">",0),
+      orderBy("anio", "asc")
+    ),
+  },
 ];
 
 async function ejecutarConsultas() {
