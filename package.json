@@ -9,7 +9,10 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "vehiculos:generar": "tsx --env-file=.env scripts/generarVehiculos.ts",
-    "vehiculos:consultar": "tsx --env-file=.env scripts/consultasVehiculos.ts"
+    "vehiculos:consultar": "tsx --env-file=.env scripts/consultasVehiculos.ts",
+    "vehiculos:completar": "tsx --env-file=.env scripts/completarVehiculos.ts",
+    "taller9:seed": "tsx --env-file=.env taller9/scripts/seed.ts",
+    "taller9:dev": "vite taller9"
   },
   "dependencies": {
     "firebase": "^13.3.0",
